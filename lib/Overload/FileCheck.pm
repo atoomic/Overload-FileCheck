@@ -760,11 +760,11 @@ sub _stat_for {
     );
 
     foreach my $k ( keys %$opts ) {
-        $k = lc($k);
-        $k =~ s{^st_}{};
-        next unless defined $name2ix{$k};
+        my $name = lc($k);
+        $name =~ s{^st_}{};
+        next unless defined $name2ix{$name};
 
-        $stat[ $name2ix{$k} ] = $opts->{$k};
+        $stat[ $name2ix{$name} ] = $opts->{$k};
     }
 
     return \@stat;

@@ -100,4 +100,21 @@ is stat_as_file( atime => 8, mtime => 9, ctime => 10 ), $expect, 'atime + mtime 
 
 is stat_as_file( perms => 0755 ), [ 0, 0, S_IFREG | 0755, (0) x 10 ], 'stat_as_file with perms 0755';
 
+# keys with st_ prefix and mixed case should work
+$expect = [@regular_file];
+$expect->[7] = 42;
+is stat_as_file( st_size => 42 ), $expect, 'st_size prefix accepted';
+
+$expect = [@regular_file];
+$expect->[7] = 99;
+is stat_as_file( SIZE => 99 ), $expect, 'uppercase SIZE accepted';
+
+$expect = [@regular_file];
+$expect->[7] = 55;
+is stat_as_file( St_Size => 55 ), $expect, 'mixed case St_Size accepted';
+
+$expect = [@regular_file];
+$expect->[9] = 12345;
+is stat_as_file( ST_MTIME => 12345 ), $expect, 'ST_MTIME accepted';
+
 done_testing;
